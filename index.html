@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #dbdedf;
+      padding: 20px;
+    }
+    .cart {
+      max-width: 800px;
+      margin: auto;
+      background: #d7dde3;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .item-info {
+      flex: 1;
+    }
+    .item-name {
+      font-weight: bold;
+    }
+    .item-price {
+      color: gray;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .controls button {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      cursor: pointer;
+      font-size: 18px;
+      border-radius: 5px;
+    }
+    .heart {
+      font-size: 20px;
+      cursor: pointer;
+      color: gray;
+      transition: color 0.3s;
+    }
+    .heart.liked {
+      color: rgb(212, 15, 15);
+    }
+   
+    .total {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  
+  
+
+   
+
+<div class="cart">
+
+  <div class="cart-item" data-price="10">
+    <div class="item-info">
+      <div class="item-name">kiwi</div>
+      <div class="item-price">$10</div>
+    </div>
+    <div class="controls">
+      <button class="minus">-</button>
+      <span class="quantity">1</span>
+      <button class="plus">+</button>
+      <span class="heart">♥</span>
+      <button class="delete-btn">🗑️</button>
+    </div>
+  </div>
+    
+  <div class="cart-item" data-price="10">
+    <div class="item-info">
+      <div class="item-name">orange</div>
+      <div class="item-price">$10</div>
+    </div>
+    <div class="controls">
+      <button class="minus">-</button>
+      <span class="quantity">1</span>
+      <button class="plus">+</button>
+      <span class="heart">♥</span>
+      <button class="delete-btn">🗑️</button>
+    </div>
+  </div>
+  <div class="cart-item" data-price="10">
+    <div class="item-info">
+      <div class="item-name">Apple</div>
+      <div class="item-price">$10</div>
+    </div>
+    <div class="controls">
+      <button class="minus">-</button>
+      <span class="quantity">1</span>
+      <button class="plus">+</button>
+      <span class="heart">♥</span>
+      <button class="delete-btn">🗑️</button>
+    </div>
+  </div>
+
+  <div class="cart-item" data-price="20">
+    <div class="item-info">
+      <div class="item-name">Banana</div>
+      <div class="item-price">$20</div>
+    </div>
+    <div class="controls">
+      <button class="minus">-</button>
+      <span class="quantity">1</span>
+      <button class="plus">+</button>
+      <span class="heart">♥</span>
+      <button class="delete-btn">🗑️</button>
+    </div>
+  </div>
+
+  <div class="total">Total: $30</div>
+</div>
+
+<script>
+  const cart = document.querySelector(".cart");
+  const totalEl = document.querySelector(".total");
+
+  function updateTotal() {
+    let total = 0;
+    document.querySelectorAll(".cart-item").forEach(item => {
+      const price = parseFloat(item.dataset.price);
+      const qty = parseInt(item.querySelector(".quantity").textContent);
+      total += price * qty;
+    });
+    totalEl.textContent = "Total: $" + total;
+  }
+
+  cart.addEventListener("click", function(e) {
+    if (e.target.classList.contains("plus")) {
+      const qtyEl = e.target.parentElement.querySelector(".quantity");
+      qtyEl.textContent = parseInt(qtyEl.textContent) + 1;
+      updateTotal();
+    }
+
+    if (e.target.classList.contains("minus")) {
+      const qtyEl = e.target.parentElement.querySelector(".quantity");
+      let qty = parseInt(qtyEl.textContent);
+      if (qty > 1) {
+        qtyEl.textContent = qty - 1;
+        updateTotal();
+      }
+    }
+
+    if (e.target.classList.contains("delete-btn")) {
+      e.target.closest(".cart-item").remove();
+      updateTotal();
+    }
+
+    if (e.target.classList.contains("heart")) {
+      e.target.classList.toggle("liked");
+    }
+  });
+
+  updateTotal();
+</script>
+
+</body>
+</html>
